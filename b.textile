@@ -1,0 +1,272 @@
+@echo off
+::User Account Control: Admin Approval Mode for the built-in Administrator account: Enabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v FilterAdministratorToken  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Admin Approval Mode for the built-in Administrator account: Enabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v FilterAdministratorToken') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Admin Approval Mode for the built-in Administrator account: Enabled [ PASS ]
+		) else (
+			echo User Account Control: Admin Approval Mode for the built-in Administrator account: Enabled [ FALSE ]
+		)
+	)
+)
+
+::User Account Control: Run all administrators in Admin Approval Mode: Disabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableLUA  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Run all administrators in Admin Approval Mode: Disabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableLUA') DO (
+		if %%a equ 0x0 (
+			echo User Account Control: Run all administrators in Admin Approval Mode: Disabled [ PASS ]
+		) else (
+			echo User Account Control: Run all administrators in Admin Approval Mode: Disabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop :Disabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableUIADesktopToggle  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop :Disabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableUIADesktopToggle') DO (
+		if %%a equ 0x0 (
+			echo User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop :Disabled [ PASS ]
+		) else (
+			echo User Account Control: Allow UIAccess applications to prompt for elevation without using the secure desktop :Disabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode: Prompt for consent 
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ConsentPromptBehaviorAdmin  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode: Prompt for consent  [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ConsentPromptBehaviorAdmin') DO (
+		if %%a equ 0x4 (
+			echo User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode: Prompt for consent [ PASS ]
+		) else (
+			echo User Account Control: Behavior of the elevation prompt for administrators in Admin Approval Mode: Prompt for consent [ FALSE ]
+		)
+	)
+)
+::User Account Control: Behavior of the elevation prompt for standard users : Prompt for credentials on the secure desktop
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ConsentPromptBehaviorUser  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Behavior of the elevation prompt for standard users : Prompt for credentials on the secure desktop [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ConsentPromptBehaviorUser') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Behavior of the elevation prompt for standard users : Prompt for credentials on the secure desktop [ PASS ]
+		) else (
+			echo User Account Control: Behavior of the elevation prompt for standard users : Prompt for credentials on the secure desktop [ FALSE ]
+		)
+	)
+)
+::User Account Control: Detect application installations and prompt for elevation: Enabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableInstallerDetection  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Detect application installations and prompt for elevation: Enabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableInstallerDetection') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Detect application installations and prompt for elevation: Enabled [ PASS ]
+		) else (
+			echo User Account Control: Detect application installations and prompt for elevation: Enabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Only elevate executables that are signed and validated: Disabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ValidateAdminCodeSignatures  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Only elevate executables that are signed and validated: Disabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v ValidateAdminCodeSignatures') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Only elevate executables that are signed and validated: Disabled [ PASS ]
+		) else (
+			echo User Account Control: Only elevate executables that are signed and validated: Disabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Only elevate UIAccess applications that are installed in secure locations: Enabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableSecureUIAPaths  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Only elevate UIAccess applications that are installed in secure locations: Enabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableSecureUIAPaths') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Only elevate UIAccess applications that are installed in secure locations: Enabled [ PASS ]
+		) else (
+			echo User Account Control: Only elevate UIAccess applications that are installed in secure locations: Enabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Switch to the secure desktop when prompting for elevation: Enabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v PromptOnSecureDesktop  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Switch to the secure desktop when prompting for elevation: Enabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v PromptOnSecureDesktop') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Switch to the secure desktop when prompting for elevation: Enabled [ PASS ]
+		) else (
+			echo User Account Control: Switch to the secure desktop when prompting for elevation: Enabled [ FALSE ]
+		)
+	)
+)
+::User Account Control: Virtualize file and registry write failures to per-user locations : Enabled
+reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableVirtualization  >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo User Account Control: Virtualize file and registry write failures to per-user locations : Enabled [ FALSE ]
+)else (
+	for /F "tokens=3" %%a in ('reg query HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System\ /v EnableVirtualization') DO (
+		if %%a equ 0x1 (
+			echo User Account Control: Virtualize file and registry write failures to per-user locations : Enabled [ PASS ]
+		) else (
+			echo User Account Control: Virtualize file and registry write failures to per-user locations : Enabled[ FALSE ]
+		)
+	)
+)
+::Application: Control the location of the log file : Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v File >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Application: Control the location of the log file : Enabled [ FALSE ]
+) else (
+	echo Application: Control the location of the log file : Enabled [ PASS ] 
+)
+::Application:Specify the maximum log file size (KB) : Enabled 307200
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v MaxSize >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Application:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ]
+) else (
+	for /F "tokens=3" %%a in ('reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v MaxSize') DO (
+		if %%a equ 307200 (
+			echo Application:Specify the maximum log file size ^(KB^) : Enabled 307200 [ PASS ] 
+		) else (
+			echo Application:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ] 
+		)
+	)
+)
+::Application:Back up log automatically when full : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v AutoBackupLogFiles >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Application:Back up log automatically when full : Not configured [ PASS ]
+) else (
+	echo Application:Back up log automatically when full : Not configured [ FALSE ] 
+)
+::Configure log access: Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v ChannelAccess >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Configure log access: Enabled [ FALSE ]
+) else (
+	echo Configure log access: Enabled [ PASS ] 
+)
+
+::Application: Control Event Log behavior when the log file reaches its maximum size : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Application\ /v Retention >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Application: Control Event Log behavior when the log file reaches its maximum size : Not configured [ PASS ]
+) else (
+	echo Application: Control Event Log behavior when the log file reaches its maximum size : Not configured [ FALSE ] 
+)
+::Security: Control the location of the log file : Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v File >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Security: Control the location of the log file : Enabled [ FALSE ]
+) else (
+	echo Security: Control the location of the log file : Enabled [ PASS ] 
+)
+::Security:Specify the maximum log file size (KB) : Enabled 307200
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v MaxSize >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Security:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ]
+) else (
+	for /F "tokens=3" %%a in ('reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v MaxSize') DO (
+		if %%a equ 307200 (
+			echo Security:Specify the maximum log file size ^(KB^) : Enabled 307200 [ PASS ] 
+		) else (
+			echo Security:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ] 
+		)
+	)
+)
+::Security:Back up log automatically when full : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v AutoBackupLogFiles >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Security:Back up log automatically when full : Not configured [ PASS ]
+) else (
+	echo Security:Back up log automatically when full : Not configured [ FALSE ] 
+)
+::Configure log access: Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v ChannelAccess >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Configure log access: Enabled [ FALSE ]
+) else (
+	echo Configure log access: Enabled [ PASS ] 
+)
+
+::Security: Control Event Log behavior when the log file reaches its maximum size : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\Security\ /v Retention >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Security: Control Event Log behavior when the log file reaches its maximum size : Not configured [ PASS ]
+) else (
+	echo Security: Control Event Log behavior when the log file reaches its maximum size : Not configured [ FALSE ] 
+)
+::System: Control the location of the log file : Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v File >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo System: Control the location of the log file : Enabled [ FALSE ]
+) else (
+	echo System: Control the location of the log file : Enabled [ PASS ] 
+)
+::System:Specify the maximum log file size (KB) : Enabled 307200
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v MaxSize >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo System:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ]
+) else (
+	for /F "tokens=3" %%a in ('reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v MaxSize') DO (
+		if %%a equ 307200 (
+			echo System:Specify the maximum log file size ^(KB^) : Enabled 307200 [ PASS ] 
+		) else (
+			echo System:Specify the maximum log file size ^(KB^) : Enabled 307200 [ FALSE ] 
+		)
+	)
+)
+::System:Back up log automatically when full : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v AutoBackupLogFiles >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo System:Back up log automatically when full : Not configured [ PASS ]
+) else (
+	echo System:Back up log automatically when full : Not configured [ FALSE ] 
+)
+::Configure log access: Enabled
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v ChannelAccess >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Configure log access: Enabled [ FALSE ]
+) else (
+	echo Configure log access: Enabled [ PASS ] 
+)
+::System: Control Event Log behavior when the log file reaches its maximum size : Not configured
+reg query HKLM\Software\Policies\Microsoft\Windows\EventLog\System\ /v Retention >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo System: Control Event Log behavior when the log file reaches its maximum size : Not configured [ PASS ]
+) else (
+	echo System: Control Event Log behavior when the log file reaches its maximum size : Not configured [ FALSE ] 
+)
+::Turn off Autoplay
+reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer /v NoDriveTypeAutoRun >nul 2>&1
+if %ERRORLEVEL% NEQ 0 (
+	echo Turn off Autoplay : Enabled All drivers [ FALSE ]
+) else (
+	for /F "tokens=3" %%a in ('reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer /v NoDriveTypeAutoRun') DO (
+		if %%a equ 0xff (
+			echo Turn off Autoplay : Enabled All drivers [ PASS ] 
+		) else (
+			echo Turn off Autoplay : Enabled All drivers [ FALSE ]  
+		)
+	)
+)
+::Configure Solicited Remote Assistance
+reg query 
